@@ -24,7 +24,6 @@ local function save()
 end
 
 function M.setup()
-	vim.opt.sessionoptions:remove({ "blank", "help", "terminal" })
 
 	local group = vim.api.nvim_create_augroup("sessions", { clear = true })
 
