@@ -28,11 +28,11 @@ if [ -z "$profile" ] && [ -f "$HOME/.zshenv" ]; then
 fi
 if [ -z "$profile" ]; then
     if [ -t 0 ]; then
-        PS3="  What machine is this? "
-        select profile in work personal sandbox; do
-            [ -n "$profile" ] && break
+        while :; do
+            printf "  What machine is this? [work/personal/sandbox] "
+            read -r profile || { echo; failed "no machine type chosen"; exit 1; }
+            case "$profile" in work|personal|sandbox) break ;; esac
         done
-        [ -n "$profile" ] || { failed "no machine type chosen"; exit 1; }
         echo "export DOTFILES_PROFILE=$profile" >> "$HOME/.zshenv"
         applied "saved DOTFILES_PROFILE=$profile to ~/.zshenv"
     else
