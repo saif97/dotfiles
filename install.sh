@@ -29,9 +29,13 @@ fi
 if [ -z "$profile" ]; then
     if [ -t 0 ]; then
         while :; do
-            printf "  What machine is this? [work/personal/sandbox] "
-            read -r profile || { echo; failed "no machine type chosen"; exit 1; }
-            case "$profile" in work|personal|sandbox) break ;; esac
+            printf "  What machine is this? [w]ork, [p]ersonal, [s]andbox: "
+            read -r reply || { echo; failed "no machine type chosen"; exit 1; }
+            case "$reply" in
+                w) profile=work; break ;;
+                p) profile=personal; break ;;
+                s) profile=sandbox; break ;;
+            esac
         done
         echo "export DOTFILES_PROFILE=$profile" >> "$HOME/.zshenv"
         applied "saved DOTFILES_PROFILE=$profile to ~/.zshenv"
