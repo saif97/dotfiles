@@ -19,6 +19,31 @@ trap on_exit EXIT
 
 echo "Installing dotfiles (idempotent)..."
 
+# Machine profile: work | personal | sandbox, from $DOTFILES_PROFILE.
+# Saved in ~/.zshenv (untracked; ~/.zshrc is a synced file). Unset and no
+# terminal (sandbox provisioning) means sandbox, without saving it.
+profile="${DOTFILES_PROFILE:-}"
+if [ -z "$profile" ] && [ -f "$HOME/.zshenv" ]; then
+    profile=$(sed -n 's/^export DOTFILES_PROFILE=//p' "$HOME/.zshenv" | tail -1)
+fi
+if [ -z "$profile" ]; then
+    if [ -t 0 ]; then
+        PS3="  What machine is this? "
+        select profile in work personal sandbox; do
+            [ -n "$profile" ] && break
+        done
+        [ -n "$profile" ] || { failed "no machine type chosen"; exit 1; }
+        echo "export DOTFILES_PROFILE=$profile" >> "$HOME/.zshenv"
+        applied "saved DOTFILES_PROFILE=$profile to ~/.zshenv"
+    else
+        profile=sandbox
+    fi
+fi
+case "$profile" in
+    work|personal|sandbox) echo "Profile: $profile" ;;
+    *) failed "DOTFILES_PROFILE='$profile' must be work, personal or sandbox"; exit 1 ;;
+esac
+
 # --- Submodules (fzf-tab, vendored skills, etc.; before symlinks that point into them) ---
 # Checks out the commit this repo records; never moves to a newer upstream commit.
 
@@ -112,28 +137,43 @@ link_if_missing "$HOME/dotfiles/ai/slash_cmds/Gemini" "$HOME/.gemini/commands"
 # not the whole dir, since both also hold skills installed by other tooling
 # that aren't tracked here.
 mkdir -p "$HOME/.claude/skills" "$HOME/.agents/skills"
-for skill in "$HOME"/dotfiles/ai/skills/*/; do
-    name=$(basename "$skill")
-    link_if_missing "$skill" "$HOME/.claude/skills/$name"
-    link_if_missing "$skill" "$HOME/.agents/skills/$name"
-done
 
-# Third-party skills: each one is a git submodule under ai/vendor, pinned to
-# the commit this repo records. Link its skills the same way as the dotfiles
-# skills above. A name that already exists is kept.
-# Each line is "<submodule dir> <dir in it that holds skill dirs>".
-# To update: check out a new tag in the submodule, then commit and push.
-while read -r repo subdir; do
-    for skill in "$HOME/dotfiles/$repo/$subdir"/*/; do
-        [ -f "$skill/SKILL.md" ] || continue
+# Work profile: no dotfiles skills. Remove links an earlier run made;
+# skills from other tooling (real dirs or links elsewhere) stay.
+if [ "$profile" = work ]; then
+    for link in "$HOME"/.claude/skills/* "$HOME"/.agents/skills/*; do
+        [ -L "$link" ] || continue
+        case "$(readlink "$link")" in
+            "$HOME"/dotfiles/ai/*)
+                rm "$link"
+                applied "removed $link (work profile)"
+                ;;
+        esac
+    done
+else
+    for skill in "$HOME"/dotfiles/ai/skills/*/; do
         name=$(basename "$skill")
         link_if_missing "$skill" "$HOME/.claude/skills/$name"
         link_if_missing "$skill" "$HOME/.agents/skills/$name"
     done
-done <<EOF_SKILLS
+
+    # Third-party skills: each one is a git submodule under ai/vendor, pinned to
+    # the commit this repo records. Link its skills the same way as the dotfiles
+    # skills above. A name that already exists is kept.
+    # Each line is "<submodule dir> <dir in it that holds skill dirs>".
+    # To update: check out a new tag in the submodule, then commit and push.
+    while read -r repo subdir; do
+        for skill in "$HOME/dotfiles/$repo/$subdir"/*/; do
+            [ -f "$skill/SKILL.md" ] || continue
+            name=$(basename "$skill")
+            link_if_missing "$skill" "$HOME/.claude/skills/$name"
+            link_if_missing "$skill" "$HOME/.agents/skills/$name"
+        done
+    done <<EOF_SKILLS
 ai/vendor/mattpocock-skills skills/engineering
 ai/vendor/mattpocock-skills skills/productivity
 EOF_SKILLS
+fi
 
 # settings.json: if a regular file exists, ask whether to replace it with the
 # dotfile symlink (machine-specific overrides belong in settings.local.json).
