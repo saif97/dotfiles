@@ -94,12 +94,12 @@
     "command": "sidebar.toggle"
   },
   {
-    "key": "mod+[",
+    "key": "ctrl+[",
     "command": "navigation.back",
     "when": "!terminalFocus"
   },
   {
-    "key": "mod+]",
+    "key": "ctrl+]",
     "command": "navigation.forward",
     "when": "!terminalFocus"
   },
@@ -294,22 +294,12 @@
     "command": "editor.openFavorite"
   },
   {
-    "key": "mod+shift+[",
+    "key": "mod+[",
     "command": "thread.previous"
   },
   {
-    "key": "mod+shift+]",
+    "key": "mod+]",
     "command": "thread.next"
-  },
-  {
-    "key": "mod+shift+arrowup",
-    "command": "thread.previous",
-    "when": "!modelPickerOpen"
-  },
-  {
-    "key": "mod+shift+arrowdown",
-    "command": "thread.next",
-    "when": "!modelPickerOpen"
   },
   {
     "key": "mod+shift+c",

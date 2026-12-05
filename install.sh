@@ -203,11 +203,44 @@ else
     applied "linked $settings_link"
 fi
 
+# T3 keybindings: only if T3 is installed (~/.t3 exists). T3 writes a real
+# file on first run, so ask before moving it aside.
+if [ -d "$HOME/.t3" ]; then
+    t3_link="$HOME/.t3/userdata/keybindings.json"
+    t3_target="$HOME/dotfiles/t3/keybindings.json"
+    mkdir -p "$HOME/.t3/userdata"
+    if [ -L "$t3_link" ]; then
+        skipped "$t3_link already linked"
+    elif [ ! -e "$t3_link" ]; then
+        ln -s "$t3_target" "$t3_link"
+        applied "linked $t3_link"
+    elif [ -t 0 ]; then
+        t3_backup="$t3_link.bak.$(date +%Y%m%d-%H%M%S)"
+        printf "  %s is a regular file. Move it to %s and link? [y/N] " "$t3_link" "$(basename "$t3_backup")"
+        read -r reply
+        case "$reply" in
+            y|Y|yes|YES)
+                mv "$t3_link" "$t3_backup"
+                ln -s "$t3_target" "$t3_link"
+                applied "linked $t3_link (old file kept in $t3_backup)"
+                ;;
+            *)
+                skipped "kept existing $t3_link"
+                ;;
+        esac
+    else
+        warn "$t3_link is a regular file; re-run install.sh interactively to replace it"
+    fi
+else
+    skipped "T3 not installed, skipping keybindings"
+fi
+
 # Configs linked one by one into ~/.config. Add a line here for each new one.
 mkdir -p "$HOME/.config"
 link_config_dir nvim
 link_config_dir herdr
 link_config_dir btop
+link_config_dir rex
 link_config_dir lazygit
 
 # herdr plugins live in the repo, but the link to them is machine state
