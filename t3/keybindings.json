@@ -294,11 +294,11 @@
     "command": "editor.openFavorite"
   },
   {
-    "key": "mod+[",
+    "key": "ctrl+cmd+y",
     "command": "thread.previous"
   },
   {
-    "key": "mod+]",
+    "key": "ctrl+cmd+h",
     "command": "thread.next"
   },
   {
