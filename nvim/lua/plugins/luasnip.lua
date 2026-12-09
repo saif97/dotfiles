@@ -5,7 +5,8 @@ return {
 	commit = "458560534a73f7f8d7a11a146c801db00b081df0",
 	dependencies = { "rafamadriz/friendly-snippets" },
 	-- follow latest release. (the pinned commit above IS tag v2.4.0)
-	version = "v2.*", -- Replace <CurrentMajor> by the latest released major (first number of latest release)
+	version = "v2.*",
+	event = "InsertEnter",
 	-- install jsregexp (optional!).
 	-- build = "make install_jsregexp",
 	--

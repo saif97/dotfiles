@@ -11,6 +11,7 @@ local servers = {
 	"jsonls",
 	"bashls",
 	"dockerls",
+	"yamlls",
 }
 
 -- Additional tools to install via Mason (formatters, linters, etc.)
@@ -63,7 +64,8 @@ return {
 		dependencies = { "williamboman/mason.nvim" },
 		config = function()
 			require("mason-lspconfig").setup({
-				automatic_installation = true,
+				-- We call vim.lsp.enable(servers) ourselves; auto-enable costs ~30ms at startup.
+				automatic_enable = false,
 				ensure_installed = servers,
 			})
 		end,
@@ -77,7 +79,7 @@ return {
 		config = function()
 			-- Per-server overrides — `vim.lsp.config()` merges with the upstream
 			-- nvim-lspconfig defaults (cmd, filetypes, root_markers, etc.).
-			-- Use this instead of `after/lsp/<name>.lua`, which REPLACES rather than merges.
+			-- `after/lsp/<name>.lua` merges the same way; use either.
 			vim.lsp.config("ts_ls", {
 				single_file_support = false,
 			})
