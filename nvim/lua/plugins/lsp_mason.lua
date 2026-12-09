@@ -73,7 +73,6 @@ return {
 		commit = "562487bc108bf73c2493f9e701b9334b48163216",
 		dependencies = {
 			"mason-org/mason-lspconfig.nvim",
-			{ "j-hui/fidget.nvim", commit = "d9ba6b7bfe29b3119a610892af67602641da778e", opts = {} },
 		},
 		config = function()
 			-- Per-server overrides — `vim.lsp.config()` merges with the upstream
