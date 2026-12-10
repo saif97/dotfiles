@@ -168,7 +168,10 @@ function M.setupNvim()
 	-- Window navigation
 	local mode = { "n", "i", "t" }
 	map_key(mode, "<C-n>", "<C-w><C-h>", { desc = "Focus left window", escape_insert_terminal = true })
+	-- Ghostty: Karabiner turns ctrl+i into cmd+shift+i (<D-I>). Herdr.app sends a
+	-- distinct ctrl+i (herdr-app/keys.json). Jump-forward stays on <C-.>.
 	map_key(mode, "<D-I>", "<C-w><C-l>", { desc = "Focus right window", escape_insert_terminal = true })
+	map_key(mode, "<C-i>", "<C-w><C-l>", { desc = "Focus right window", escape_insert_terminal = true })
 	map_key(mode, "<C-e>", "<C-w><C-j>", { desc = "Focus lower window", escape_insert_terminal = true })
 	map_key(mode, "<C-u>", "<C-w><C-k>", { desc = "Focus upper window", escape_insert_terminal = true })
 	-- Window resizing

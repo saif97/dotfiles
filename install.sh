@@ -247,6 +247,10 @@ link_config_dir btop
 link_config_dir rex
 link_config_dir lazygit
 
+# Herdr.app: link only keys.json; the rest of ~/.config/herdr-app is app state.
+mkdir -p "$HOME/.config/herdr-app"
+link_if_missing "$HOME/dotfiles/herdr-app/keys.json" "$HOME/.config/herdr-app/keys.json"
+
 # herdr plugins live in the repo, but the link to them is machine state
 # (~/.config/herdr/plugins.json), so register them here.
 # Each line is "<plugin id> <dir under herdr/>".
