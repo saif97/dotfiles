@@ -31,8 +31,9 @@ rex.bind("ctrl+cmd+enter", "pane.zoom")
 rex.bind("ctrl+cmd+/", "pane.close")
 rex.bind("ctrl+cmd+,", "client.tab.previous")
 rex.bind("ctrl+cmd+.", "client.tab.next")
-rex.bind("ctrl+cmd+[", "client.tab.move", { direction = "backward" })
-rex.bind("ctrl+cmd+]", "client.tab.move", { direction = "forward" })
+-- Recency, same chords as herdr's MRU walk (herdr/config.toml). Tab move stays in tab mode ([ / ]).
+rex.bind("ctrl+cmd+[", "client.navigate.back")
+rex.bind("ctrl+cmd+]", "client.navigate.forward")
 
 -- Zellij tmux mode on ctrl+b; ctrl+b ctrl+b sends ctrl+b to the program.
 rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
@@ -41,7 +42,7 @@ rex.bind("ctrl+b>h", "client.mode.enter", { name = "move" })
 rex.bind("ctrl+b>p", "client.mode.enter", { name = "pane", once = true })
 rex.bind("ctrl+b>s", "client.mode.enter", { name = "session", once = true })
 rex.bind("ctrl+b>r", "client.tab.rename")
-rex.bind("ctrl+b>w", "session.switch")
+rex.bind("ctrl+b>w", "session.switch") -- herdr: prefix+w recent projects
 rex.bind("ctrl+b>n", "client.tab.new")
 rex.bind("ctrl+b>,", "client.tab.previous")
 rex.bind("ctrl+b>.", "client.tab.next")
