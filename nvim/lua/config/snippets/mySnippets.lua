@@ -28,6 +28,20 @@ local parse = require("luasnip.util.parser").parse_snippet
 local ms = ls.multi_snippet
 local k = require("luasnip.nodes.key_indexer").new_key
 
+-- Fixed-text snippet: end the LuaSnip session right after expanding, so
+-- <Tab>/<S-Tab> (blink snippet_forward/backward) indent instead of jumping.
+local function static(trigger, nodes)
+	return s(trigger, nodes, {
+		callbacks = {
+			[-1] = {
+				[events.enter] = function()
+					vim.schedule(ls.unlink_current)
+				end,
+			},
+		},
+	})
+end
+
 function M.setup()
 	addall()
 	addShell()
@@ -38,7 +52,7 @@ end
 
 function addall()
 	ls.add_snippets("all", {
-		s(
+		static(
 			"checkbox",
 			t({
 				"- [ ] ",
@@ -49,7 +63,7 @@ end
 
 function addShell()
 	ls.add_snippets("sh", {
-		s(
+		static(
 			"she",
 			t({
 				"#!/bin/bash",
@@ -83,7 +97,7 @@ function addMarkdown()
 	end
 
 	ls.add_snippets("markdown", {
-		s(
+		static(
 			"day",
 			{
 				t("------------------------"),
@@ -102,7 +116,7 @@ function addMarkdown()
 	})
 
 	ls.add_snippets("markdown", {
-		s(
+		static(
 			"date",
 			{
 				t("------------------------"),
@@ -112,11 +126,23 @@ function addMarkdown()
 			}
 		),
 	})
+
+	local function get_week()
+		local now = os.date("*t")
+		local offset = (now.wday + 5) % 7 -- days since Monday
+		local start = os.time({ year = now.year, month = now.month, day = now.day - offset, hour = 12 })
+		local finish = start + 6 * 86400
+		return "# " .. os.date("%B", start) .. " Week " .. os.date("%-d", start) .. "-" .. os.date("%-d", finish)
+	end
+
+	ls.add_snippets("markdown", {
+		static("week", { f(get_week), t({ "", "" }) }),
+	})
 end
 
 function addPython()
 	ls.add_snippets("python", {
-		s(
+		static(
 			"ignore type",
 			t({
 				"# type: ignore",

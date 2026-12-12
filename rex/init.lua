@@ -85,3 +85,6 @@ rex.bind("session//", "session.close")
 rex.bind("cmd+t>r", "client.config.reload")
 rex.bind("cmd+t>q", "pane.close")
 rex.bind("cmd+t>n", "client.window.new")
+
+-- Let cmd+y reach the terminal (nvim blink-cmp accept) instead of Rex preview
+rex.unbind("cmd+y")
