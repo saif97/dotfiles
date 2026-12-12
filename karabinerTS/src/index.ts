@@ -21,7 +21,7 @@ import {
 const karabinerCliPath = "'/Library/Application Support/org.pqrs/Karabiner-Elements/bin/karabiner_cli' karabiner_cli";
 
 const APP_ID_BROWSERS = ["com.google.Chrome", "com.apple.Safari", "org.mozilla.firefox"];
-const APP_ID_TERMINALS = ["com.mitchellh.ghostty", "com.googlecode.iterm2", "dev.warp.Warp-Stable", "com.cmuxterm.app", "com.superlogical.rex"];
+const APP_ID_TERMINALS = ["com.mitchellh.ghostty", "com.googlecode.iterm2", "dev.warp.Warp-Stable", "com.cmuxterm.app", "com.superlogical.rex", "dev.herdr.app"];
 
 const APP_ID_FIREFOX = "org.mozilla.firefox";
 const APP_ID_VSCODE = "com.microsoft.VSCode";
@@ -246,7 +246,7 @@ writeToProfile(
 			map("j", ["control"]).to("tab", ["control", "shift"]).condition(ifApp(APP_ID_FIREFOX)),
 			mapWithAnyMod("right_shift").to("left_command", ["option", "shift"]).toIfAlone("f18"),
 
-			map("1").to("left_command", ["option"]).toIfAlone("f13", ["shift"]), 
+			map("1").to("left_command", ["option"]).toIfAlone("f16"),
 
 			// withCondition(ifDevice(personalMachine).unless(), ifApp("com.raycast.macos"))([map("v", "command").toMeh()]),
 		]),

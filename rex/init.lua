@@ -28,6 +28,8 @@ rex.bind("ctrl+cmd+h", "pane.resize", { direction = "down" })
 rex.bind("ctrl+cmd+;", "pane.move", { direction = "up" })
 rex.bind("ctrl+cmd+o", "pane.move", { direction = "down" })
 rex.bind("ctrl+cmd+enter", "pane.zoom")
+rex.bind("cmd+shift+enter", "pane.zoom") -- same as herdr
+rex.bind("shift+f12", "pane.zoom") -- hold 3 + tap right_option, same as herdr
 rex.bind("ctrl+cmd+/", "pane.close")
 rex.bind("ctrl+cmd+,", "client.tab.previous")
 rex.bind("ctrl+cmd+.", "client.tab.next")

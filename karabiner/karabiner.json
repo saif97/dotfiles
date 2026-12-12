@@ -934,7 +934,9 @@
                       "com.mitchellh.ghostty",
                       "com.googlecode.iterm2",
                       "dev.warp.Warp-Stable",
-                      "com.cmuxterm.app"
+                      "com.cmuxterm.app",
+                      "com.superlogical.rex",
+                      "dev.herdr.app"
                     ]
                   },
                   {
@@ -1045,7 +1047,9 @@
                       "com.mitchellh.ghostty",
                       "com.googlecode.iterm2",
                       "dev.warp.Warp-Stable",
-                      "com.cmuxterm.app"
+                      "com.cmuxterm.app",
+                      "com.superlogical.rex",
+                      "dev.herdr.app"
                     ]
                   },
                   {
@@ -1090,7 +1094,9 @@
                       "com.mitchellh.ghostty",
                       "com.googlecode.iterm2",
                       "dev.warp.Warp-Stable",
-                      "com.cmuxterm.app"
+                      "com.cmuxterm.app",
+                      "com.superlogical.rex",
+                      "dev.herdr.app"
                     ]
                   },
                   {
@@ -1132,7 +1138,9 @@
                       "com.mitchellh.ghostty",
                       "com.googlecode.iterm2",
                       "dev.warp.Warp-Stable",
-                      "com.cmuxterm.app"
+                      "com.cmuxterm.app",
+                      "com.superlogical.rex",
+                      "dev.herdr.app"
                     ]
                   },
                   {
@@ -1174,7 +1182,9 @@
                       "com.mitchellh.ghostty",
                       "com.googlecode.iterm2",
                       "dev.warp.Warp-Stable",
-                      "com.cmuxterm.app"
+                      "com.cmuxterm.app",
+                      "com.superlogical.rex",
+                      "dev.herdr.app"
                     ]
                   },
                   {
@@ -1279,6 +1289,8 @@
                       "com.googlecode.iterm2",
                       "dev.warp.Warp-Stable",
                       "com.cmuxterm.app",
+                      "com.superlogical.rex",
+                      "dev.herdr.app",
                       "org.mozilla.firefox"
                     ]
                   },
@@ -1320,6 +1332,8 @@
                       "com.googlecode.iterm2",
                       "dev.warp.Warp-Stable",
                       "com.cmuxterm.app",
+                      "com.superlogical.rex",
+                      "dev.herdr.app",
                       "org.mozilla.firefox"
                     ]
                   },
@@ -1434,7 +1448,9 @@
                       "com.mitchellh.ghostty",
                       "com.googlecode.iterm2",
                       "dev.warp.Warp-Stable",
-                      "com.cmuxterm.app"
+                      "com.cmuxterm.app",
+                      "com.superlogical.rex",
+                      "dev.herdr.app"
                     ]
                   },
                   {
@@ -1474,7 +1490,9 @@
                       "com.mitchellh.ghostty",
                       "com.googlecode.iterm2",
                       "dev.warp.Warp-Stable",
-                      "com.cmuxterm.app"
+                      "com.cmuxterm.app",
+                      "com.superlogical.rex",
+                      "dev.herdr.app"
                     ]
                   },
                   {
@@ -2721,7 +2739,9 @@
                       "com.mitchellh.ghostty",
                       "com.googlecode.iterm2",
                       "dev.warp.Warp-Stable",
-                      "com.cmuxterm.app"
+                      "com.cmuxterm.app",
+                      "com.superlogical.rex",
+                      "dev.herdr.app"
                     ]
                   }
                 ]
@@ -2775,7 +2795,9 @@
                       "com.mitchellh.ghostty",
                       "com.googlecode.iterm2",
                       "dev.warp.Warp-Stable",
-                      "com.cmuxterm.app"
+                      "com.cmuxterm.app",
+                      "com.superlogical.rex",
+                      "dev.herdr.app"
                     ]
                   }
                 ]
@@ -2857,7 +2879,9 @@
                       "com.mitchellh.ghostty",
                       "com.googlecode.iterm2",
                       "dev.warp.Warp-Stable",
-                      "com.cmuxterm.app"
+                      "com.cmuxterm.app",
+                      "com.superlogical.rex",
+                      "dev.herdr.app"
                     ]
                   }
                 ]
@@ -2893,6 +2917,8 @@
                       "com.googlecode.iterm2",
                       "dev.warp.Warp-Stable",
                       "com.cmuxterm.app",
+                      "com.superlogical.rex",
+                      "dev.herdr.app",
                       "com.todesktop.230313mzl4w4u92"
                     ]
                   }
@@ -3081,10 +3107,7 @@
                 ],
                 "to_if_alone": [
                   {
-                    "key_code": "f13",
-                    "modifiers": [
-                      "shift"
-                    ]
+                    "key_code": "f16"
                   }
                 ]
               }
