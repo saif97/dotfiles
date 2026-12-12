@@ -171,7 +171,10 @@ function M.setupNvim()
 	-- Ghostty: Karabiner turns ctrl+i into cmd+shift+i (<D-I>). Herdr.app sends a
 	-- distinct ctrl+i (herdr-app/keys.json). Jump-forward stays on <C-.>.
 	map_key(mode, "<D-I>", "<C-w><C-l>", { desc = "Focus right window", escape_insert_terminal = true })
-	map_key(mode, "<C-i>", "<C-w><C-l>", { desc = "Focus right window", escape_insert_terminal = true })
+	-- Rex sends ctrl+i as a plain Tab, so mapping it there would hijack Tab.
+	if not vim.env.REX_BLOCK then
+		map_key(mode, "<C-i>", "<C-w><C-l>", { desc = "Focus right window", escape_insert_terminal = true })
+	end
 	map_key(mode, "<C-e>", "<C-w><C-j>", { desc = "Focus lower window", escape_insert_terminal = true })
 	map_key(mode, "<C-u>", "<C-w><C-k>", { desc = "Focus upper window", escape_insert_terminal = true })
 	-- Window resizing
