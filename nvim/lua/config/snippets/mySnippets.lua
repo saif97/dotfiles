@@ -96,23 +96,27 @@ function addMarkdown()
 		return os.date("%B %e") -- May 2
 	end
 
+	local function get_tomorrow()
+		return os.date("%B %e", os.time() + 86400)
+	end
+
+	local function day_template(date_fn)
+		return {
+			t("------------------------"),
+			t({"", ""}),
+			f(date_fn),
+			t({
+				"",
+				"## What I have for the day",
+				"- [ ] ",
+				"",
+			})
+		}
+	end
+
 	ls.add_snippets("markdown", {
-		static(
-			"day",
-			{
-				t("------------------------"),
-				t({"", ""}),
-				f(get_date),
-				t({
-					"",
-					"## What I have for the day",
-					"- [ ] ",
-					"------------------------",
-					"## Playground",
-					"",
-				})
-			}
-		),
+		static("day", day_template(get_date)),
+		static("tomorrow", day_template(get_tomorrow)),
 	})
 
 	ls.add_snippets("markdown", {
@@ -130,6 +134,9 @@ function addMarkdown()
 	local function get_week()
 		local now = os.date("*t")
 		local offset = (now.wday + 5) % 7 -- days since Monday
+		if offset >= 4 then -- Fri-Sun: plan the coming week
+			offset = offset - 7
+		end
 		local start = os.time({ year = now.year, month = now.month, day = now.day - offset, hour = 12 })
 		local finish = start + 6 * 86400
 		return "# " .. os.date("%B", start) .. " Week " .. os.date("%-d", start) .. "-" .. os.date("%-d", finish)
