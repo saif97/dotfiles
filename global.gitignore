@@ -19,5 +19,8 @@ tmp
 **/.DS_Store
 
 **/.claude/settings.local.json
+.project
+**/.classpath
+**/.settings
 
 **/.claude/.cc-writes/

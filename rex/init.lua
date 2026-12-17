@@ -88,3 +88,6 @@ rex.bind("cmd+t>n", "client.window.new")
 
 -- Let cmd+y reach the terminal (nvim blink-cmp accept) instead of Rex preview
 rex.unbind("cmd+y")
+
+-- Let cmd+d reach nvim instead of Rex vertical split
+rex.unbind("cmd+d")

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # herdr event hook: set each pane's display_agent, which herdr draws on the
 # pane border. An agent pane gets its terminal_title_stripped; any other pane
-# gets its workspace name. Each title starts with the short hostname.
+# gets its workspace name. Agent titles start with the short hostname.
 # Reads all panes from the server rather than from the event payload, so one
 # hook handles every event kind.
 set -uo pipefail
@@ -22,8 +22,7 @@ workspaces="$(herdr workspace list |
 
 herdr pane list | jq -r --argjson ws "$workspaces" --arg machine "$MACHINE" '
   .result.panes[]
-  | (if .agent != null then .terminal_title_stripped else $ws[.workspace_id] end // "") as $name
-  | (if $name == "" then $machine else "\($machine) · \($name)" end) as $want
+  | (if .agent != null then "\($machine) · \(.terminal_title_stripped // "")" else $ws[.workspace_id] end // "") as $want
   | select($want != (.display_agent // ""))
   | [.pane_id, $want] | @tsv
 ' | while IFS=$'\t' read -r pane title; do

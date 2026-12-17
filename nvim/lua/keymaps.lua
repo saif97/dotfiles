@@ -401,8 +401,6 @@ function M.setupNvim()
 	map_key({ "n", "i" }, "<M-Up>", ":m .-2<CR>==", { desc = "move line up" })
 	map_key({ "n", "i" }, "<M-Down>", ":m .+1<CR>==", { desc = "move line down" })
 
-	map_key("n", "<leader>or", require("justice").select, { desc = "Open just Runner" })
-
 	map_key("n", "<D-d>", "<Cmd>co.<Cr>", { desc = "Dublicate line at cursor" })
 
 	map_key(allModes, "<D-a>", "<Esc>ggVG", { desc = "Select all text" })

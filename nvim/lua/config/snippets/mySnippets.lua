@@ -96,11 +96,11 @@ function addMarkdown()
 		return os.date("%B %e") -- May 2
 	end
 
-	local function get_tomorrow()
-		return os.date("%B %e", os.time() + 86400)
-	end
+	local function day_template(offset)
+		local function date_fn()
+			return os.date("%A, %B %e", os.time() + offset) -- Monday, May 2
+		end
 
-	local function day_template(date_fn)
 		return {
 			t("------------------------"),
 			t({"", ""}),
@@ -108,15 +108,25 @@ function addMarkdown()
 			t({
 				"",
 				"## What I have for the day",
-				"- [ ] ",
 				"",
 			})
 		}
 	end
 
 	ls.add_snippets("markdown", {
-		static("day", day_template(get_date)),
-		static("tomorrow", day_template(get_tomorrow)),
+		static("today", day_template(0)),
+		static("tomorrow", day_template(86400)),
+
+		s(
+			"task",
+			{
+				t({ "", "- [ ] " }),
+				i(1),
+				t({ "", "    - How to approach it:" }),
+				t({ "", "    - " }),
+				t({ "", "" }),
+			}
+		),
 	})
 
 	ls.add_snippets("markdown", {
@@ -124,9 +134,9 @@ function addMarkdown()
 			"date",
 			{
 				t("------------------------"),
-				t({"", ""}),
+				t({ "", "" }),
 				f(get_date),
-				t({"", ""})
+				t({ "", "" })
 			}
 		),
 	})

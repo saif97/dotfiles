@@ -223,7 +223,7 @@ show_agent_labels_on_pane_borders = true
 # agent_panel_scope = "all"
 
 # Draw borders around split panes. Default: true
-pane_borders = true
+pane_borders = always
 
 # Keep split panes visually separated instead of sharing divider borders.
 # false = panes share divider borders (tighter, reclaims a row/column per split). Default: true

@@ -222,6 +222,7 @@ window-resize-step: 5
 # List of bundle identifiers for applications to either be automatically floating or automatically tiled based on floating-is-blacklist (default []).
 floating:
   - com.apple.iphonesimulator
+  - com.apple.dt.Devices
   - id: "*"
     window-titles:
       - "Android Emulator"
