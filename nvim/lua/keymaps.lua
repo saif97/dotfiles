@@ -74,7 +74,7 @@ function M.setupNvimPreLazy()
 	vim.g.bullets_custom_mappings = {
 		{ "nmap", "<CR>",      "<Plug>(bullets-newline)" },
 		{ "imap", "<CR>",      "<Plug>(bullets-newline)" },
-		{ "nmap", "<leader>x", "<Plug>(bullets-toggle-checkbox)" },
+		{ "nmap", "<leader>x", "<Cmd>lua require('todos').toggle()<CR>" },
 
 		{ "nmap", "<TAB>",     "<Plug>(bullets-demote)" },
 		{ "imap", "<TAB>",     "<Plug>(bullets-demote)" },
