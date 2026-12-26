@@ -8,10 +8,9 @@ description: Trigger this if the user says 'catch up' or 'catch me up'.
 Get the user back into flow on an old thread with minimal cognitive load, or
 clear it out if the work is no longer needed.
 
-A "catch up" request authorizes closing this thread's own PRs/issues, posting
-the teammate handoff comment, rebasing with `--force-with-lease`, cleaning up
-task-started resources, and settling on Drop. Never merge or close a teammate's
-PR. Use `leaving-pr-comments` for every GitHub comment.
+A "catch up" request authorizes investigating and rebasing locally. It does not
+authorize closing PRs/issues or force-pushing: ask first, every time, and wait
+for a yes. Never merge or close a teammate's PR. Use `leaving-pr-comments` for every GitHub comment.
 
 ## 1. Check if the work is still needed
 
@@ -28,7 +27,11 @@ branch:
 Choose **DROP** only when the evidence is clear. Choose **CONTINUE** when the
 work is still needed or when dropping is a borderline call.
 
-## 2A. DROP — close, notify, clean up, settle
+## 2A. DROP — confirm, close, notify, clean up, settle
+
+Before doing any of this, give the evidence for dropping, list each PR/issue to
+close, any teammate comment to post, and any resources to clean up, then ask. If
+the user declines, change nothing and leave the thread unsettled.
 
 1. **Close:** Close this thread's open PR(s) and obsolete issues we opened,
    with a one-line reason. If closing in favor of a teammate's *open* PR, leave
@@ -56,8 +59,10 @@ work is still needed or when dropping is a borderline call.
      pushing and note the smallest credible rewrite in the ELI5.
    - Otherwise rebase onto the freshly fetched base (use a disposable worktree
      if the active one has uncommitted user edits), verify intent with
-     `git range-diff`, run focused checks for the touched area, and push with
-     `--force-with-lease` against the pre-rebase head SHA.
+     `git range-diff`, and run focused checks for the touched area.
+   - Do not push yet. Include the branch, what changed, and check results in the
+     ELI5, and make the force-push its **Next step** question. On a yes, push
+     with `--force-with-lease` against the pre-rebase head SHA.
    - With no PR yet, rebase a clean local branch onto latest base and leave
      dirty edits untouched.
 2. **ELI5:** Leave the thread unsettled and summarize in plain English so the
