@@ -388,6 +388,12 @@ function M.setupNvim()
 		vim.notify("Copied: " .. file_path)
 	end, { desc = "copy Path Absolute to file" })
 
+	map_key({ "n" }, "<leader>pl", function()
+		local location = ("%s:%d:%d"):format(vim.fn.expand("%:p"), vim.fn.line("."), vim.fn.col("."))
+		vim.fn.setreg("+", location)
+		vim.notify("Copied: " .. location)
+	end, { desc = "copy Path with Line and column" })
+
 	-- [[ Section: Insert mode text editing ]]
 	map_key({ "i" }, "<D-l>", "<Home>", { desc = "" })
 	map_key({ "i" }, "<D-y>", "<End>", { desc = "" })

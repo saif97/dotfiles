@@ -108,6 +108,7 @@ function addMarkdown()
 			t({
 				"",
 				"## What I have for the day",
+				"- [ ] ",
 				"",
 			})
 		}
